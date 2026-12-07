@@ -40,7 +40,7 @@ fun DetallePlantaScreen(
     id: String,
     onRegresar: () -> Unit
 ) {
-    // Se busca en la lista del ViewModel (que ya viene de Firebase)
+    // Se busca en la lista del ViewModel (que ya viene del servidor)
     val planta = viewModel.buscarPlanta(id)
     val imagen = remember(planta?.foto) { planta?.let { base64ABitmap(it.foto) } }
 

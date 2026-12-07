@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Firebase necesita internet -->
+    <!-- Para conectarse al servidor Spring Boot -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Cámara (igual que en camara4D) -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
@@ -16,7 +16,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AlbumPlantas">
+        android:theme="@style/Theme.AlbumPlantas"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

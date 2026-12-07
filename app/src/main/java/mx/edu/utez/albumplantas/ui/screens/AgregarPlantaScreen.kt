@@ -80,7 +80,7 @@ fun AgregarPlantaScreen(
         ActivityResultContracts.TakePicture()
     ) { result ->
         if (result && fotoUri != null) {
-            // 800x800 máximo: suficiente para verse bien y que pese poco en Firebase
+            // 800x800 máximo: suficiente para verse bien y que pese poco al enviarla
             miniatura = loadScaledBitmapFromUri(contexto, fotoUri!!, 800, 800)
         }
     }
@@ -135,7 +135,8 @@ fun AgregarPlantaScreen(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
-                } ?: Text("Aún no has tomado la foto", textAlign = TextAlign.Center)
+                } ?: Text("Aún no has tomado la foto", color = Color.DarkGray, textAlign = TextAlign.Center)
+
             }
 
             OutlinedButton(
@@ -177,7 +178,7 @@ fun AgregarPlantaScreen(
                 onClick = {
                     viewModel.crearPlanta(
                         Planta(
-                            "",
+                            null,   // el id lo pone MySQL
                             nombre.trim(),
                             descripcion.trim(),
                             bitmapABase64(miniatura!!),

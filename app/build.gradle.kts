@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.gms.google-services")
 }
 
 android {
@@ -23,7 +22,7 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = false
+                enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
@@ -38,9 +37,9 @@ android {
 }
 
 dependencies {
-    // Firebase Realtime Database (igual que Firebase4D)
-    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
-    implementation("com.google.firebase:firebase-database")
+    // Retrofit para hablar con el servidor Spring Boot (igual que Retrofit4D2)
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
     // ViewModel, navegación, íconos y DataStore (igual que Navegacion4D)
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.12.0-alpha03")
     implementation("androidx.navigation:navigation-compose:2.10.2")

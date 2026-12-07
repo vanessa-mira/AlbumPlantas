@@ -6,8 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -38,7 +38,7 @@ fun PlantaCard(planta: Planta, alVer: (String) -> Unit, alEliminar: (String) -> 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { alVer(planta.id) },
+            .clickable { alVer(planta.id.toString()) },
         colors = CardDefaults.cardColors(containerColor = Color(232, 245, 233))
     ) {
         Column {
@@ -49,13 +49,13 @@ fun PlantaCard(planta: Planta, alVer: (String) -> Unit, alEliminar: (String) -> 
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1f)
+                        .height(200.dp)
                 )
             } else {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1f)
+                        .height(200.dp)
                         .background(Color(200, 230, 201)),
                     contentAlignment = Alignment.Center
                 ) { Text("Sin foto") }
@@ -68,6 +68,7 @@ fun PlantaCard(planta: Planta, alVer: (String) -> Unit, alEliminar: (String) -> 
                 ) {
                     Text(
                         text = planta.nombre,
+                        color = Color(27, 94, 32),
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -76,13 +77,14 @@ fun PlantaCard(planta: Planta, alVer: (String) -> Unit, alEliminar: (String) -> 
                     if (planta.autor.isNotBlank()) {
                         Text(
                             text = "por ${planta.autor}",
+                            color = Color(27, 94, 32),
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
-                IconButton(onClick = { alEliminar(planta.id) }) {
+                IconButton(onClick = { alEliminar(planta.id.toString()) }) {
                     Icon(
                         imageVector = Icons.Filled.Delete,
                         contentDescription = "Eliminar",

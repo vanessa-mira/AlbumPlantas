@@ -7,9 +7,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AddAPhoto
@@ -67,7 +66,7 @@ fun AlbumScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Álbum de plantas")
+                        Text("Álbum de plantas 🌿")
                         Text("Hola, ${viewModel.usuario}", fontSize = 13.sp)
                     }
                 },
@@ -116,8 +115,14 @@ fun AlbumScreen(
                 contentAlignment = Alignment.Center
             ) {
                 if (viewModel.cargando) {
-                    // Mientras llega la primera respuesta de Firebase
+                    // Mientras llega la primera respuesta del servidor
                     CircularProgressIndicator()
+                } else if (viewModel.sinConexion && viewModel.plantas.isEmpty()) {
+                    // No se pudo llegar al servidor Spring Boot
+                    Text(
+                        "No se pudo conectar con el servidor.\nRevisa que Spring Boot esté corriendo y que estés en el mismo WiFi.",
+                        textAlign = TextAlign.Center
+                    )
                 } else if (viewModel.plantas.isEmpty()) {
                     Text(
                         "Todavía no hay plantas.\nToca el botón de la cámara para agregar la primera.",
@@ -130,17 +135,15 @@ fun AlbumScreen(
                         textAlign = TextAlign.Center
                     )
                 } else {
-                    // Cuadrícula de 2 columnas, como un álbum
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(2),
+                    // Lista de plantas, una debajo de otra
+                    LazyColumn(
                         contentPadding = PaddingValues(10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.fillMaxSize()
                     ) {
                         items(
                             items = plantasMostradas,
-                            key = { planta -> planta.id }
+                            key = { planta -> planta.id.toString() }
                         ) { planta ->
                             PlantaCard(
                                 planta,

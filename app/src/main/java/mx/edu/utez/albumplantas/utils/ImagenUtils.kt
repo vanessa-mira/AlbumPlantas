@@ -73,14 +73,14 @@ fun corregirRotacion(context: Context, uri: Uri, bitmap: Bitmap): Bitmap {
     return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matriz, true)
 }
 
-// Convierte la foto a texto para poder guardarla en Firebase Realtime Database
+// Convierte la foto a texto para poder guardarla en MySQL (LONGTEXT)
 fun bitmapABase64(bitmap: Bitmap): String {
     val salida = ByteArrayOutputStream()
     bitmap.compress(Bitmap.CompressFormat.JPEG, 70, salida) // 70 = calidad (pesa menos)
     return Base64.encodeToString(salida.toByteArray(), Base64.NO_WRAP)
 }
 
-// Convierte el texto que viene de Firebase otra vez en imagen
+// Convierte el texto que viene del servidor otra vez en imagen
 fun base64ABitmap(texto: String): Bitmap? {
     return try {
         val bytes = Base64.decode(texto, Base64.NO_WRAP)
